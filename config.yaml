@@ -1,0 +1,39 @@
+# ${VAR} values are read from the environment / .env file (see .env.example).
+
+model:
+  name: dicta-il/DictaLM-3.0-1.7B-Instruct
+  adapter_path: ${OUTPUT_DIR}/final_adapter # adapter used by `eval`
+  load_in_4bit: true
+
+data:
+  train_path: ${DATA_DIR}/training.jsonl
+  val_path: ${DATA_DIR}/validation.jsonl
+  eval_path: ${DATA_DIR}/eval.jsonl
+
+# Passed directly to peft.LoraConfig
+lora:
+  r: 12
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+  bias: none
+  task_type: CAUSAL_LM
+
+# Passed directly to trl.SFTConfig
+training:
+  output_dir: ${OUTPUT_DIR}
+  learning_rate: 2.0e-4
+  num_train_epochs: 3 # The number of epochs per dataset
+  per_device_train_batch_size: 2 # how many examples we take per forward/backward pass
+  gradient_accumulation_steps: 4 # updates the weights only after the sum of the batches
+  max_length: 1024
+  logging_steps: 5
+  eval_strategy: epoch
+  save_strategy: epoch
+  load_best_model_at_end: true
+  metric_for_best_model: eval_loss
+  report_to: none
+
+# Passed directly to model.generate during `eval`
+generation:
+  max_new_tokens: 350

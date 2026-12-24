@@ -1,0 +1,11 @@
+torch
+transformers
+datasets
+peft
+trl
+bitsandbytes
+accelerate
+langdetect
+matplotlib
+pyyaml
+python-dotenv
