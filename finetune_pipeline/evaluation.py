@@ -1,6 +1,6 @@
 """Generating responses with the fine-tuned model and scoring them (Hebrew + answer format)."""
 import json
-
+from tqdm import tqdm
 import torch
 from langdetect import DetectorFactory, LangDetectException, detect
 
@@ -141,7 +141,7 @@ class Evaluator:
             A dict with `summary` (the Hebrew, moral and citation rates)
             and `results` (one dict per prompt, see `evaluate_prompt`).
         """
-        results = [self.evaluate_prompt(p) for p in prompts]
+        results = [self.evaluate_prompt(p) for p in tqdm(prompts, desc="Evaluating")]
         n = len(results) or 1
         summary = {
             "hebrew_pass_rate": sum(r["passes"] for r in results) / n,

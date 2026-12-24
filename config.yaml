@@ -2,7 +2,7 @@
 
 model:
   name: dicta-il/DictaLM-3.0-1.7B-Instruct
-  adapter_path: ${OUTPUT_DIR}/final_adapter # adapter used by `eval`
+  adapter_path: ${OUTPUT_DIR}/checkpoint-40 # adapter used by `eval`
   load_in_4bit: true
 
 data:
